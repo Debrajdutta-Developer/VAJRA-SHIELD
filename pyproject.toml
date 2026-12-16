@@ -11,3 +11,9 @@ dependencies = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["apps*", "core*"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
