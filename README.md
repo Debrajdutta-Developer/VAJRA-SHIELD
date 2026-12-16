@@ -1,48 +1,80 @@
 # VAJRA-SHIELD
+## Self-Hosted Defensive Cybersecurity Research Platform
 
-**Self-hosted Cyber Defence, Detection, Analysis & Forensic Assurance Platform**
+VAJRA-SHIELD is a self-hosted defensive security research project focused on security telemetry, event detection, evidence-led analysis, policy-constrained response, alerting, and forensic reporting.
 
-VAJRA-SHIELD is an independent defensive cybersecurity research platform designed around four primary functions:
-
-1. Real-time detection
-2. Evidence-driven attack analysis
-3. Controlled automatic containment
-4. Immediate alerting and forensic reporting
+It is designed as an independent research foundation. The architecture and roadmap describe intended system boundaries; individual capabilities should be considered implemented only where supported by source code, tests, and reproducible demonstrations.
 
 ## Design principles
 
-- **Self-hosted by default:** core inference, telemetry, evidence and databases stay inside the protected environment.
-- **No mandatory external AI provider:** OpenAI, Gemini, Anthropic and other hosted inference APIs are not required.
-- **Evidence before attribution:** the system never treats an IP address as proof of an attacker's physical location.
-- **Unknown attacks matter:** detection combines signatures, behavioural anomalies and correlation rather than relying only on known signatures.
-- **AI is advisory and policy-constrained:** AI output cannot directly perform unrestricted infrastructure changes.
-- **Non-destructive active defence:** containment, isolation, credential/session revocation, IOC blocking and deception are preferred over retaliation.
-- **Forensic completeness:** every important decision is timestamped, correlated and recorded.
+- **Self-hosting:** prioritize local control of telemetry, inference, evidence, and databases.
+- **Evidence before attribution:** an IP address or isolated event is not proof of an attacker's identity or location.
+- **Layered detection:** combine deterministic rules, behavioral signals, and event correlation.
+- **Constrained automation:** analysis components must not directly trigger unrestricted infrastructure changes.
+- **Non-destructive response:** focus on authorized containment, session revocation, and defensive controls.
+- **Forensic accountability:** preserve traceable event context and decision records.
 
-## High-level pipeline
+## Conceptual architecture
 
+```text
+Authorized Telemetry
+        |
+        v
+Normalization and Validation
+        |
+        v
+Detection and Correlation
+        |
+        v
+Evidence-led Analysis
+        |
+        v
+Policy and Approval Boundary
+        |
+        v
+Authorized Defensive Response
+        |
+        v
+Alerting and Forensic Reporting
 ```
-Telemetry
-  -> Normalization
-  -> Detection
-  -> Correlation
-  -> Local AI analysis
-  -> Evidence verification
-  -> Policy engine
-  -> Containment
-  -> SOC alert
-  -> Forensic report
-```
 
-## Repository layout
+## Repository structure
 
-- `apps/` service entrypoints
-- `core/` detection, correlation and policy logic
-- `schemas/` canonical event/incident schemas
-- `docs/` architecture, threat model and operational guidance
-- `tests/` deterministic safety and detection tests
-- `deploy/` self-hosted deployment material
+| Directory | Responsibility |
+|---|---|
+| `apps/` | service entrypoints |
+| `core/` | detection, correlation, and policy logic |
+| `schemas/` | event and incident schemas |
+| `docs/` | architecture, threat model, and operational guidance |
+| `tests/` | deterministic tests and safety checks |
+| `deploy/` | self-hosted deployment material |
 
-## Status
+## Roadmap
 
-This repository starts as a defensive research foundation. It intentionally does **not** contain destructive payloads, retaliatory malware, exploit delivery, or disk-destruction functionality.
+The project roadmap separates foundational detection and evidence handling from later defensive intelligence, controlled response, and validation work.
+
+Planned work is not a claim of current implementation. Consult the source tree, tests, and project documentation before relying on a capability.
+
+## Security boundaries
+
+- Use only on systems and telemetry you own or are explicitly authorized to monitor.
+- Keep response actions policy-gated, auditable, and reversible where possible.
+- Do not use the project for retaliation, destructive activity, or unauthorized access.
+- Treat AI-generated analysis as advisory and verify it against evidence.
+- Do not expose development services or secrets publicly.
+
+## Project status
+
+**Status: Active defensive research foundation.**
+
+Production readiness requires implementation review, fresh automated tests, deployment-specific threat modeling, secure secrets management, observability, recovery testing, and independent security assessment.
+
+## Documentation
+
+- [Roadmap](docs/ROADMAP.md)
+
+## Author
+
+**Debraj Dutta — The Ghost**
+
+Cybersecurity · Defensive Security Engineering · Detection · Forensic Assurance
