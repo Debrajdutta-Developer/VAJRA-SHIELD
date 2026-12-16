@@ -5,6 +5,11 @@ VAJRA-SHIELD is a self-hosted defensive security research project focused on sec
 
 It is designed as an independent research foundation. The architecture and roadmap describe intended system boundaries; individual capabilities should be considered implemented only where supported by source code, tests, and reproducible demonstrations.
 
+
+## API security status
+
+The current FastAPI prototype does not enforce API authentication or authorization on its HTTP routes. Run it only on localhost or behind a properly configured, access-controlled private gateway. Do not expose the API directly to the public internet or send it sensitive telemetry.
+
 ## Design principles
 
 - **Self-hosting:** prioritize local control of telemetry, inference, evidence, and databases.
